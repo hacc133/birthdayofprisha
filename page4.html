@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayri! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa06b 50%, #ffb347 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+
+        .navigation {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        .nav-link {
+            display: inline-block;
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #ff6b9d;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            padding: 50px 20px 40px 20px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 4em;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            animation: float 3s ease-in-out infinite;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.4em;
+            opacity: 0.98;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        header .date {
+            font-size: 1.1em;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            color: #ff6b9d;
+            margin-bottom: 15px;
+            font-size: 1.9em;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        /* SAYRI Birthday Section - Special Styling */
+        .sayri-section {
+            background: linear-gradient(135deg, #ffd89b 0%, #ff6b9d 50%, #c44569 100%);
+            color: white;
+            grid-column: 1 / -1;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .sayri-section::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -5%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .sayri-section::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -10%;
+            width: 250px;
+            height: 250px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 5s ease-in-out infinite reverse;
+        }
+
+        .sayri-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+        }
+
+        .sayri-content h2 {
+            font-size: 3.2em;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.25);
+            animation: float 2.5s ease-in-out infinite;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .sayri-content p {
+            font-size: 1.25em;
+            opacity: 0.98;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        .birthday-emoji {
+            font-size: 3em;
+            margin: 10px;
+            display: inline-block;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        .sayri-button {
+            background: white;
+            color: #ff6b9d;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.05em;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .sayri-button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .sayri-button:active {
+            transform: scale(0.95);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .feature-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.18);
+        }
+
+        .feature-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .feature-box h3 {
+            color: #ff6b9d;
+            margin-bottom: 12px;
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+
+        .feature-box p {
+            color: #666;
+            font-size: 1em;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 35px 0;
+            margin-top: 50px;
+            border-top: 2px solid rgba(255,255,255,0.3);
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 2.5em;
+            }
+
+            .sayri-content h2 {
+                font-size: 2.2em;
+            }
+
+            .sayri-section {
+                min-height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>🎉 Happy Birthday 🎉</h1>
+            <p>Wishing you the most wonderful day ever!</p>
+            <div class="date">May your day be filled with love, laughter, and beautiful moments ✨</div>
+        </header>
+
+        <div class="main-grid">
+            <!-- Left Card -->
+            <div class="card">
+                <h2>💝 Special Someone</h2>
+                <p>Today is your day to shine! You deserve all the happiness and joy in the world. Thank you for being such an amazing person and bringing so much light to everyone around you.</p>
+            </div>
+
+            <!-- Right Card -->
+            <div class="card">
+                <h2>🌟 Make a Wish</h2>
+                <p>This is your moment to celebrate! Close your eyes, make a wish, and blow out the candles. Wishing that all your dreams come true and you have the most incredible year ahead!</p>
+            </div>
+
+            <!-- Birthday Section -->
+            <div class="sayri-section">
+                <div class="sayri-content">
+                    <div class="birthday-emoji">🎂</div>
+                    <h2>You're Amazing!</h2>
+                    <p>Another year older, another year bolder! ✨</p>
+                    <div class="birthday-emoji">🎈🎀🎊</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Special Moments Section -->
+        <div class="features">
+            <div class="feature-box">
+                <div class="feature-icon">🌸</div>
+                <h3>Beautiful Moments</h3>
+                <p>Cherish every laugh, every smile, and every precious memory you create today!</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">💖</div>
+                <h3>Surrounded by Love</h3>
+                <p>You're loved by so many people. Feel the warmth of their affection and joy!</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">🌈</div>
+                <h3>Endless Possibilities</h3>
+                <p>A new year brings new adventures, dreams, and chances to shine brighter!</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>🎂 Happy Birthday to the most wonderful person! 🎂</p>
+            <p>May this year be filled with sweet surprises and magical moments! 💕</p>
+            <p style="margin-top: 20px;"><a href="page5.html" style="color: white; text-decoration: none; font-weight: 600; border: 2px solid white; padding: 10px 25px; border-radius: 25px; display: inline-block; transition: all 0.3s ease;" onmouseover="this.style.backgroundColor='white'; this.style.color='#ff6b9d';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='white';">✨ Visit Sayri's Page ✨</a></p>
+        </footer>
+    </div>
+</body>
+</html>

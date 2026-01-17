@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url("file:///C:/Users/ASUS/OneDrive/Pictures/Desktop/WhatsApp%20Image%202026-01-16%20at%208.41.49%20PM.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 40px;
+            text-align: center;
+            touch-action: manipulation;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #000000;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8), -2px -2px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            margin-top: 30px;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            background: #ff4d6d;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #e63950;
+        }
+
+        .memory-box {
+            background: rgba(255,255,255,0.7);
+            padding: 25px;
+            margin: 15px;
+            border-radius: 15px;
+            width: 280px;
+            transition: transform 0.3s;
+        }
+
+        .memory-box:hover {
+            transform: scale(1.05);
+        }
+
+        .memories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        a {
+            color: #ff4d6d;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 12px 30px;
+            border: 2px solid #ff4d6d;
+            border-radius: 30px;
+            display: inline-block;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            background: #ff4d6d;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        footer {
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            width: 100%;
+            text-align: center;
+            color: white;
+        }
+
+        .heart {
+            position: fixed;
+            top: -10px;
+            font-size: 20px;
+            animation: fall 5s linear infinite;
+            color: red;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<section>
+    <h1>Happy Birthday 🎉</h1>
+    <p>
+        Today isn’t just another day.  
+        It’s the day someone special came into this world —  
+        and unknowingly made it brighter for the people around her.
+    </p>
+    <button class="btn" onclick="scrollToSection('sec2')">Continue 💫</button>
+</section>
+
+<section id="sec2">
+    <h1>Why You’re Special 🌸</h1>
+    <p>
+        You don’t need to try hard to be amazing.  
+        Your smile, your kindness, and the way you are —  
+        that’s already more than enough.
+    </p>
+    <button class="btn" onclick="scrollToSection('sec3')">Some Memories 🤍</button>
+</section>
+
+<section id="sec3">
+    <h1>Little Moments ✨</h1>
+    <div class="memories">
+        <div class="memory-box">
+            <h3>First Conversations</h3>
+            <p>Simple talks that slowly became special.</p>
+        </div>
+        <div class="memory-box">
+            <h3>Random Smiles</h3>
+            <p>The kind that stay longer than the moment.</p>
+        </div>
+        <div class="memory-box">
+            <h3>Unspoken Feelings</h3>
+            <p>Some things don’t need words.</p>
+        </div>
+    </div>
+    <button class="btn" onclick="scrollToSection('sec4')">One Last Thing 💖</button>
+</section>
+
+<section id="sec4">
+    <h1>A Small Wish 🎂</h1>
+    <p>
+        May this year bring you peace, happiness,  
+        and everything your heart quietly hopes for.  
+        And may you always remember —  
+        you matter more than you think.
+    <button class="btn" onclick="scrollToSection('sec5')">See the Surprise 🎁</button>
+</section>
+<section id="sec5">
+    <h1>Ready for the Surprise? 🎁</h1>
+    <p>
+        There's one more thing waiting for you —  
+        something special that I've prepared.  
+        Click the button below to see it!
+    </p>
+    <a href="page2.html">Open Surprise 💝</a>
+</section>
+
+<footer>
+    
+    Made with sincerity 🤍
+</footer>
+
+<script>
+    function scrollToSection(id) {
+        document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>

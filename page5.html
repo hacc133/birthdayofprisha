@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ✨</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        background: linear-gradient(135deg, #1d2671, #c33764);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        color: #fff;
+        touch-action: manipulation;
+    }
+
+    /* Floating stars */
+    body::before {
+        content: "";
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        background-image: radial-gradient(white 1px, transparent 1px);
+        background-size: 40px 40px;
+        opacity: 0.2;
+        animation: moveStars 60s linear infinite;
+    }
+
+    @keyframes moveStars {
+        from { transform: translate(0,0); }
+        to { transform: translate(-200px, -200px); }
+    }
+
+    .card {
+        position: relative;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        padding: 40px;
+        border-radius: 20px;
+        max-width: 800px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        color: #ffeaa7;
+    }
+
+    .shayari p {
+        font-size: 1.2rem;
+        line-height: 1.9;
+        margin-bottom: 18px;
+        animation: textGlow 3s infinite alternate;
+    }
+
+    @keyframes textGlow {
+        from { text-shadow: 0 0 5px rgba(255,255,255,0.2); }
+        to { text-shadow: 0 0 15px rgba(255,255,255,0.6); }
+    }
+
+    .birthday {
+        margin-top: 30px;
+        font-size: 1.4rem;
+        color: #ffd6e0;
+    }
+
+    .sparkle {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: #fff;
+        border-radius: 50%;
+        animation: sparkle 3s infinite ease-in-out;
+        opacity: 0.7;
+    }
+
+    @keyframes sparkle {
+        0% { transform: scale(0); opacity: 0; }
+        50% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(0); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🌙 Happy Birthday 🌙</h1>
+
+    <div class="shayari">
+        <p>
+            आज चाँद ने भी खुद को आईने में देखा होगा,<br>
+            तेरे होने का एहसास उसने भी महसूस किया होगा।
+        </p>
+
+        <p>
+            तेरी हँसी—जैसे बारिश की पहली ख़ुशबू,<br>
+            तेरी ख़ामोशी—जैसे कोई नाज़ुक-सी आरज़ू।
+        </p>
+
+        <p>
+            तेरा नाम लूँ तो दिल ज़रा ठहर सा जाता है,<br>
+            हर शोर में भी तेरा ही सुकून नज़र आता है।
+        </p>
+
+        <p>
+            तू पास हो या दूर, असर बराबर रहता है,<br>
+            कुछ लोग मुलाक़ातों से नहीं, एहसासों से रहता है।
+        </p>
+    </div>
+
+    <div class="birthday">
+        ✨ जन्मदिन मुबारक हो…<br>
+        आज नहीं, हर दिन तेरा होना ख़ास लगे। ✨
+    </div>
+</div>
+
+<!-- Sparkles -->
+<script>
+    for (let i = 0; i < 20; i++) {
+        const s = document.createElement("div");
+        s.className = "sparkle";
+        s.style.top = Math.random() * 100 + "%";
+        s.style.left = Math.random() * 100 + "%";
+        s.style.animationDelay = Math.random() * 3 + "s";
+        document.body.appendChild(s);
+    }
+</script>
+
+</body>
+</html>
